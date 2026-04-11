@@ -150,6 +150,16 @@ async function playRandomSkit() {
             { text: "https://www.youtube.com/watch?v=JGJYB4cZaE0", delay: 1000 },
             { text: "OH GOD I REGRET I REGRET I REGRET I REGRET I REGRET I REGRET I REGRET GOD PLEASE UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO", delay: 0 }
         ],
+        [
+            { text: "I don't really understand...", delay: 2500 },
+            { text: "about this,", delay: 1500 },
+            { text: "ice, situation", delay: 2500 },
+            { text: "Like if you release em,", delay: 2500 },
+            { text: "They kill em!", delay: 2000 },
+            { text: "and they don't even like the country anymore...", delay: 2500 },
+            { text: 'like "Ooooh they will love it more"-', delay: 2000 },
+            { text: "No you killed them all last day", delay: 0 }
+        ]
     ];
 
     const selectedSkit = skits[Math.floor(Math.random() * skits.length)];
