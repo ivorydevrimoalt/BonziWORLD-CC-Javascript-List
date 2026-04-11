@@ -1,11 +1,5 @@
-/**
- * Utility to handle timing
- */
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-/**
- * Main Script Randomizer
- */
 async function playRandomSkit() {
     const chatbar = document.getElementById('chatbar');
     if (!chatbar) {
@@ -146,7 +140,6 @@ async function playRandomSkit() {
     for (const line of selectedSkit) {
         chatbar.value = line.text;
 
-        // Trigger 'input' so the site knows the value changed
         chatbar.dispatchEvent(new Event('input', { bubbles: true }));
 
         const enter = new KeyboardEvent('keydown', {
@@ -164,5 +157,4 @@ async function playRandomSkit() {
     }
 }
 
-// Start the script
 playRandomSkit();
