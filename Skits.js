@@ -133,6 +133,23 @@ async function playRandomSkit() {
             { text: "Hey! Copyfuckers, Copy this!", delay: 1500 },
             { text: generateTotalAnarchy(), delay: 0 }
         ],
+        [
+            { text: "YOU KNOW HOW PEOPLE UPGRADE FROM LOSKI VIRUS", delay: 4000 },
+            { text: "FROM A LITERAL BUTTON IN TAG THAT DOES RNG TO FIND A SKIT", delay: 4000 },
+            { text: "WATCH THIS I AM GOING TO PULL A RANDOM NUMBER", delay: 4000 },
+            { text: Math.floor(Math.random() * 100000), delay: 4000 },
+            { text: "HOW THE FUCK IS THIS EVEN POSSIBLE?!?!??", delay: 4000 },
+            { text: Math.floor(Math.random() * 1000)+" + "+Math.floor(Math.random() * 1000)+" / "+Math.floor(Math.random() * 1000)+" * "+Math.floor(Math.random() * 1000)+" can be equal to, "+ Math.floor(Math.random() * 1000)+Math.floor(Math.random() * 1000)/Math.floor(Math.random() * 1000)*Math.floor(Math.random() * 1000) + ", HOWWWWWWWWWWWWWWWWWWWWWWWW", delay: 0 }
+        ],
+        [
+            { text: "Cats do this pose ᓚᘏᗢ", delay: 2500 },
+            { text: "Its normal,", delay: 1500 },
+            { text: "But when people do this pose ○|￣|_", delay: 2500 },
+            { text: "Suddenly, Its sex?", delay: 2500 },
+            { text: "Well, I'll call god and tell it that its the push up po-", delay: 4000 },
+            { text: "https://www.youtube.com/watch?v=JGJYB4cZaE0", delay: 1000 },
+            { text: "OH GOD I REGRET I REGRET I REGRET I REGRET I REGRET I REGRET I REGRET GOD PLEASE UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO UNDO", delay: 0 }
+        ],
     ];
 
     const selectedSkit = skits[Math.floor(Math.random() * skits.length)];
