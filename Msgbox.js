@@ -1,0 +1,1 @@
+new msWindow("Announcement Through msWindow", "Hello, this is a sanitize off test, nothing harmful, btw message from ivory", undefined, undefined, undefined, undefined, [{name: "a"},{name: "b"},{name: "c"}])
