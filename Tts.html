@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SAPI4 Forced Autoplay</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #f00;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container { border: 2px solid #300; padding: 40px; background: #050000; }
+        #log { font-size: 0.8em; color: #600; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 style="letter-spacing: 5px;">INITIALIZING...</h1>
+        <div id="text-info">FETCHING PARAMS...</div>
+        <div id="log">STATUS: BYPASSING AUTOPLAY...</div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const userText = urlParams.get('text') || "soi soi soi";
+        document.getElementById('text-info').innerText = `BUFFERING: "${userText}"`;
+
+        const encodedText = encodeURIComponent(userText);
+        const sapiUrl = `https://www.tetyys.com/SAPI4/SAPI4?text=${encodedText}&voice=Sam&pitch=100&speed=150`;
+        
+        let audioCtx;
+        let audioBuffer;
+
+        // Pre-load the audio data immediately
+        async function loadAudio() {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            try {
+                const response = await fetch(sapiUrl);
+                const arrayBuffer = await response.arrayBuffer();
+                audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+                attemptPlay(); // Start the attempt loop
+            } catch (e) {
+                document.getElementById('log').innerText = "LOAD ERROR: " + e.message;
+            }
+        }
+
+        function attemptPlay() {
+            if (!audioBuffer) return;
+
+            const source = audioCtx.createBufferSource();
+            source.buffer = audioBuffer;
+
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.value = 100.0; // Extremely loud
+
+            source.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            // The "Force" logic
+            audioCtx.resume().then(() => {
+                source.start(0);
+                document.getElementById('log').innerText = "STATUS: BROADCASTING";
+                document.body.style.boxShadow = "inset 0 0 100px #f00";
+            }).catch(() => {
+                // If it fails, wait 500ms and try again automatically
+                setTimeout(attemptPlay, 500);
+                document.getElementById('log').innerText = "STATUS: RETRYING BYPASS...";
+            });
+        }
+
+        // Start loading as soon as the script hits
+        loadAudio();
+    </script>
+</body>
+</html>
